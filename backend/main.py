@@ -13,7 +13,7 @@ ALLOWED_ORIGINS = _origins_env.split(",") if _origins_env != "*" else ["*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
