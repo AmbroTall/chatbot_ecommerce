@@ -1,0 +1,141 @@
+{
+  "products": [
+    {
+      "id": "NB574",
+      "name": "New Balance 574 Wide",
+      "brand": "New Balance",
+      "category": "trainers",
+      "price": 89.99,
+      "description": "Classic trainer with extra depth and cushioning. Ideal for daily wear and light walking.",
+      "use_cases": ["casual", "walking", "everyday"],
+      "features": ["cushioned", "leather upper", "arch support"],
+      "image": "nb574.jpg",
+      "variants": {
+        "2E": {"UK7": 5, "UK8": 3, "UK9": 0, "UK10": 7, "UK11": 2},
+        "4E": {"UK7": 8, "UK8": 6, "UK9": 2, "UK10": 4, "UK11": 0},
+        "6E": {"UK7": 3, "UK8": 0, "UK9": 5, "UK10": 2, "UK11": 3},
+        "8E": {"UK7": 1, "UK8": 2, "UK9": 0, "UK10": 1, "UK11": 0}
+      },
+      "adjustable_range": null,
+      "diabetic_friendly": false,
+      "orthotics_compatible": true
+    },
+    {
+      "id": "NB624",
+      "name": "New Balance 624 Wide",
+      "brand": "New Balance",
+      "category": "trainers",
+      "price": 79.99,
+      "description": "Supportive everyday trainer with wide toe box. Great for bunions and hammer toes.",
+      "use_cases": ["casual", "walking", "diabetic"],
+      "features": ["wide toe box", "extra depth", "removable insole", "bunion-friendly"],
+      "image": "nb624.jpg",
+      "variants": {
+        "2E": {"UK7": 4, "UK8": 5, "UK9": 3, "UK10": 2, "UK11": 6},
+        "4E": {"UK7": 7, "UK8": 4, "UK9": 8, "UK10": 5, "UK11": 3},
+        "6E": {"UK7": 2, "UK8": 3, "UK9": 1, "UK10": 0, "UK11": 2},
+        "8E": {"UK7": 0, "UK8": 1, "UK9": 0, "UK10": 2, "UK11": 1}
+      },
+      "adjustable_range": null,
+      "diabetic_friendly": true,
+      "orthotics_compatible": true
+    },
+    {
+      "id": "SK_GOWALK6",
+      "name": "Skechers Go Walk 6",
+      "brand": "Skechers",
+      "category": "trainers",
+      "price": 69.99,
+      "description": "Lightweight, responsive walking shoe with Air Cooled Goga Mat technology.",
+      "use_cases": ["walking", "casual", "travel"],
+      "features": ["lightweight", "air cooled", "slip-on", "responsive cushioning"],
+      "image": "skechers_gowalk6.jpg",
+      "variants": {
+        "2E": {"UK7": 6, "UK8": 4, "UK9": 7, "UK10": 3, "UK11": 5},
+        "4E": {"UK7": 3, "UK8": 5, "UK9": 4, "UK10": 6, "UK11": 2},
+        "6E": {"UK7": 1, "UK8": 2, "UK9": 3, "UK10": 1, "UK11": 0},
+        "8E": {"UK7": 0, "UK8": 0, "UK9": 1, "UK10": 0, "UK11": 0}
+      },
+      "adjustable_range": "2V",
+      "diabetic_friendly": false,
+      "orthotics_compatible": false
+    },
+    {
+      "id": "DB_COMFORT",
+      "name": "DB Shoes Comfort Walker",
+      "brand": "DB Shoes",
+      "category": "boots",
+      "price": 99.99,
+      "description": "Wide-fit ankle boot with adjustable velcro straps. 6V adjustable range.",
+      "use_cases": ["walking", "casual", "diabetic", "medical"],
+      "features": ["adjustable velcro", "extra depth", "orthotics-compatible", "non-slip sole"],
+      "image": "db_comfort.jpg",
+      "variants": {
+        "4E": {"UK7": 5, "UK8": 3, "UK9": 4, "UK10": 2, "UK11": 3},
+        "6E": {"UK7": 4, "UK8": 6, "UK9": 3, "UK10": 5, "UK11": 2},
+        "8E": {"UK7": 2, "UK8": 3, "UK9": 4, "UK10": 2, "UK11": 1}
+      },
+      "adjustable_range": "6V",
+      "diabetic_friendly": true,
+      "orthotics_compatible": true
+    },
+    {
+      "id": "NB_HIKING",
+      "name": "New Balance Hierro v7 Trail",
+      "brand": "New Balance",
+      "category": "hiking",
+      "price": 129.99,
+      "description": "Wide-fit trail running and hiking shoe with aggressive outsole grip.",
+      "use_cases": ["hiking", "trail running", "outdoor"],
+      "features": ["trail grip", "waterproof", "arch support", "protective toe cap"],
+      "image": "nb_hierro.jpg",
+      "variants": {
+        "2E": {"UK7": 4, "UK8": 5, "UK9": 3, "UK10": 6, "UK11": 2},
+        "4E": {"UK7": 3, "UK8": 2, "UK9": 4, "UK10": 3, "UK11": 1}
+      },
+      "adjustable_range": null,
+      "diabetic_friendly": false,
+      "orthotics_compatible": true
+    },
+    {
+      "id": "SK_SLIPPER",
+      "name": "Skechers Relaxed Fit Slipper",
+      "brand": "Skechers",
+      "category": "slippers",
+      "price": 44.99,
+      "description": "Ultra-plush wide-fit slipper with memory foam insole.",
+      "use_cases": ["home", "casual", "diabetic"],
+      "features": ["memory foam", "non-slip sole", "easy on-off", "machine washable"],
+      "image": "sk_slipper.jpg",
+      "variants": {
+        "2E": {"UK7": 8, "UK8": 6, "UK9": 7, "UK10": 5, "UK11": 4},
+        "4E": {"UK7": 5, "UK8": 7, "UK9": 6, "UK10": 4, "UK11": 3},
+        "6E": {"UK7": 3, "UK8": 4, "UK9": 3, "UK10": 2, "UK11": 1}
+      },
+      "adjustable_range": null,
+      "diabetic_friendly": true,
+      "orthotics_compatible": false
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "WS-10042",
+      "email": "demo@example.com",
+      "product": "New Balance 574 Wide",
+      "variant": "4E, UK9",
+      "status": "In Transit",
+      "carrier": "Royal Mail Tracked 48",
+      "tracking_number": "RM123456789GB",
+      "estimated_delivery": "Tomorrow by 6pm",
+      "placed_date": "2024-01-10"
+    }
+  ],
+  "faqs": {
+    "returns": "We offer free returns on your first pair within 30 days. Additional returns are £3.95.",
+    "delivery": "Standard delivery is 3-5 working days. Express next-day available for £6.95.",
+    "klarna": "Yes, we offer Klarna Pay in 3 instalments at checkout — no interest, no fees.",
+    "catalogue": "We offer a free printed catalogue. Just share your name and address and we'll post one out.",
+    "warranty": "All shoes carry a 12-month manufacturing defect warranty.",
+    "width_guide": "We stock widths 2E (standard wide), 4E (extra wide), 6E (ultra wide), and 8E (max wide). Our Width Fit Finder tool at the top of the site can help you identify the right fit."
+  }
+}

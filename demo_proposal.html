@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>WideStep AI — Demo Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11pt;
+    color: #1a1a2e;
+    background: #fff;
+    padding: 0;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 52px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px solid #C8A96E;
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 44px; height: 44px;
+    background: #1A1A2E;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #C8A96E;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .brand-text { line-height: 1.2; }
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #1A1A2E;
+  }
+  .brand-sub { font-size: 9pt; color: #888; letter-spacing: 0.5px; }
+
+  .doc-meta { text-align: right; font-size: 9pt; color: #666; line-height: 1.6; }
+  .doc-meta strong { color: #1A1A2E; }
+
+  /* Section titles */
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26pt;
+    font-weight: 700;
+    color: #1A1A2E;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15pt;
+    font-weight: 600;
+    color: #1A1A2E;
+    margin: 28px 0 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #e8e0d0;
+  }
+  h3 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #1A1A2E;
+    margin: 14px 0 5px;
+  }
+  p { line-height: 1.65; color: #333; margin-bottom: 8px; }
+
+  /* Hero block */
+  .hero {
+    background: #1A1A2E;
+    color: #fff;
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .hero h1 { color: #C8A96E; font-size: 22pt; margin-bottom: 6px; }
+  .hero p { color: #ccc; font-size: 10pt; margin: 0; }
+
+  /* Coverage table */
+  .coverage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .coverage-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #f8f6f2;
+    border-left: 3px solid #C8A96E;
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 9.5pt;
+  }
+  .coverage-item .tick { color: #C8A96E; font-weight: 700; flex-shrink: 0; }
+  .coverage-item.na { border-left-color: #d0d0d0; opacity: 0.6; }
+  .coverage-item.na .tick { color: #aaa; }
+
+  /* Prompt table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin: 10px 0;
+  }
+  th {
+    background: #1A1A2E;
+    color: #C8A96E;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 9pt;
+    letter-spacing: 0.3px;
+  }
+  td { padding: 8px 12px; border-bottom: 1px solid #f0ece4; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #faf8f4; }
+  td code {
+    background: #f0ece4;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 8.5pt;
+    color: #1A1A2E;
+  }
+
+  /* Flow steps */
+  .flow {
+    counter-reset: flow;
+    margin: 12px 0;
+  }
+  .flow-step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .flow-num {
+    counter-increment: flow;
+    width: 24px; height: 24px;
+    background: #C8A96E;
+    color: #1A1A2E;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9pt;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .flow-content { padding-top: 3px; }
+  .flow-content strong { display: block; font-size: 9.5pt; margin-bottom: 2px; }
+  .flow-content span { font-size: 9pt; color: #555; }
+
+  /* Tags strip */
+  .tags-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .tag {
+    background: #f0ece4;
+    border: 1px solid #C8A96E;
+    color: #1A1A2E;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 8.5pt;
+  }
+
+  /* Note box */
+  .note {
+    background: #fff8ed;
+    border: 1px solid #e8c97a;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 9.5pt;
+    color: #4a3a10;
+    margin: 14px 0;
+  }
+  .note strong { color: #7a5c10; }
+
+  /* Footer */
+  .footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid #e8e0d0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5pt;
+    color: #999;
+  }
+
+  @media print {
+    body { padding: 0; }
+    .page { padding: 30px 40px; }
+    h2 { page-break-after: avoid; }
+    .flow-step, tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-mark">W</div>
+      <div class="brand-text">
+        <div class="brand-name">WideStep AI</div>
+        <div class="brand-sub">WIDE-FIT FOOTWEAR ADVISOR — DEMO</div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <strong>Demo Proposal</strong><br/>
+      Prepared for: Nigel B.<br/>
+      Date: March 2026<br/>
+      Reference: WS-DEMO-001
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Working AI Demo — Built for Your Brief</h1>
+    <p>A fully functional AI shopping advisor covering the core conversational flows specified in your project brief — live now for you to test.</p>
+  </div>
+
+  <!-- What this is -->
+  <h2>What I've Built</h2>
+  <p>This is not a prototype or a screenshot. It is a live, working AI agent built on Claude (Anthropic's enterprise AI) with a real-time CRM tagging panel — the key differentiator you requested. Every conversation writes structured customer data that can power email automation, retargeting, and personalisation downstream.</p>
+
+  <!-- Conversation flow -->
+  <h2>Conversation Flow</h2>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <strong>Customer opens the chat</strong>
+        <span>Greeted by the WideStep AI advisor. Six example prompts guide them into the most common journeys.</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <strong>AI gathers context conversationally</strong>
+        <span>Asks about foot conditions, use case, budget — naturally, not as a form. Every answer silently updates the CRM profile in the right-hand panel.</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <strong>Live inventory check</strong>
+        <span>Before recommending anything, the agent checks real-time stock across width and size variants. It flags low stock (≤2 pairs) and triggers a back-in-stock signup if the variant is unavailable.</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <strong>Product recommendation or comparison</strong>
+        <span>Returns width-filtered results or a side-by-side brand comparison (e.g. NB574 vs NB624) with key differentiators — price, diabetic suitability, orthotics compatibility, available widths.</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <strong>Cart building</strong>
+        <span>Customer says "add to cart" — the agent builds a checkout link with the correct width and size variant pre-selected. One click to purchase.</span>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">6</div>
+      <div class="flow-content">
+        <strong>CRM profile complete</strong>
+        <span>By the end of the conversation, the panel shows the full customer profile: width, gender, category, brand, use case, budget tier, purchase intent, and medical needs — ready for Shopify sync.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Name/address note -->
+  <div class="note">
+    <strong>On name &amp; address collection:</strong> The agent only asks for a name and postal address in one specific scenario — when a customer requests the free printed catalogue. This is directly in your brief: <em>"Catalogue request automation handled entirely in chat, with Shopify/CRM auto-population."</em> In all other flows (width advice, stock check, cart building, order tracking) no personal details are requested.
+  </div>
+
+  <!-- Spec coverage -->
+  <h2>Spec Coverage — What This Demo Shows</h2>
+  <div class="coverage-grid">
+    <div class="coverage-item"><span class="tick">✓</span> Width Fitting Advisor (2E/4E/6E/8E)</div>
+    <div class="coverage-item"><span class="tick">✓</span> Brand &amp; Model Comparison</div>
+    <div class="coverage-item"><span class="tick">✓</span> Use-Case Navigator (category, features, width)</div>
+    <div class="coverage-item"><span class="tick">✓</span> Adjustable Fitting Explainer (2V / 6V)</div>
+    <div class="coverage-item"><span class="tick">✓</span> Live Inventory &amp; Stock Checks</div>
+    <div class="coverage-item"><span class="tick">✓</span> Low-Stock Urgency Flagging</div>
+    <div class="coverage-item"><span class="tick">✓</span> Back-in-Stock Signup (in chat)</div>
+    <div class="coverage-item"><span class="tick">✓</span> Width-Filtered Cart Building + Checkout Link</div>
+    <div class="coverage-item"><span class="tick">✓</span> Order Status Tracking</div>
+    <div class="coverage-item"><span class="tick">✓</span> FAQ Deflection (returns, Klarna, delivery)</div>
+    <div class="coverage-item"><span class="tick">✓</span> Catalogue Request (name + address collection)</div>
+    <div class="coverage-item"><span class="tick">✓</span> Real-Time CRM Tagging Panel</div>
+    <div class="coverage-item"><span class="tick">✓</span> Specialist Medical Routing (diabetic, orthotics)</div>
+    <div class="coverage-item"><span class="tick">✓</span> Social Proof Surfacing</div>
+    <div class="coverage-item na"><span class="tick">–</span> Post-Purchase Email Sequences (pipeline layer)</div>
+    <div class="coverage-item na"><span class="tick">–</span> Loyalty Points Integration (requires CRM data)</div>
+  </div>
+  <p style="font-size:9pt;color:#888;margin-top:6px;">Items marked — are post-purchase automation flows that cannot be demonstrated in a chat interface but are fully scoped in the full build.</p>
+
+  <!-- CRM Tags -->
+  <h2>CRM Tags Written Per Conversation</h2>
+  <p>Every chat interaction writes structured data to the customer profile — visible live in the demo panel and ready for Shopify/email sync in production:</p>
+  <div class="tags-strip">
+    <span class="tag">📐 Width Profile</span>
+    <span class="tag">👤 Gender</span>
+    <span class="tag">👟 Category Preference</span>
+    <span class="tag">⭐ Brand Affinity</span>
+    <span class="tag">🎯 Use Case</span>
+    <span class="tag">💷 Budget Tier</span>
+    <span class="tag">🛒 Purchase Intent</span>
+    <span class="tag">🏥 Medical Needs</span>
+  </div>
+
+  <!-- Demo prompts -->
+  <h2>Prompts to Demo — Walk Nigel Through These</h2>
+  <table>
+    <tr>
+      <th>Scenario</th>
+      <th>Prompt to Type</th>
+      <th>What to Show</th>
+    </tr>
+    <tr>
+      <td><strong>Width Advisor</strong></td>
+      <td><code>I have bunions and my feet swell in the afternoon</code></td>
+      <td>AI guides to 4E/6E, CRM tags width_profile + medical_needs</td>
+    </tr>
+    <tr>
+      <td><strong>Brand Comparison</strong></td>
+      <td><code>Compare the New Balance 574 vs 624 — which suits diabetic feet?</code></td>
+      <td>Side-by-side: NB624 wins on diabetic suitability, removable insole</td>
+    </tr>
+    <tr>
+      <td><strong>Use-Case Navigator</strong></td>
+      <td><code>I need waterproof walking shoes in 4E, under £100</code></td>
+      <td>Filters inventory live, returns NB Hierro trail + stock check</td>
+    </tr>
+    <tr>
+      <td><strong>Low-Stock Alert</strong></td>
+      <td><code>Check stock for New Balance 574 in 4E, UK9</code></td>
+      <td>Shows ⚠️ Only 2 left — urgency flagging in action</td>
+    </tr>
+    <tr>
+      <td><strong>Back-in-Stock</strong></td>
+      <td><code>Do you have the New Balance 574 in 2E, UK9?</code></td>
+      <td>Out of stock → AI offers back-in-stock email signup in chat</td>
+    </tr>
+    <tr>
+      <td><strong>Cart Building</strong></td>
+      <td><code>Add the New Balance 624 in 4E, UK8 to my cart</code></td>
+      <td>Checkout link appears with variant pre-selected</td>
+    </tr>
+    <tr>
+      <td><strong>Order Tracking</strong></td>
+      <td><code>Where's my order? ID: WS-10042</code></td>
+      <td>Returns status, carrier, tracking number, estimated delivery</td>
+    </tr>
+    <tr>
+      <td><strong>Medical Routing</strong></td>
+      <td><code>I'm diabetic and need orthotics-compatible shoes in 6E</code></td>
+      <td>Filters diabetic_friendly + orthotics, CRM tags medical_needs</td>
+    </tr>
+    <tr>
+      <td><strong>FAQ Deflection</strong></td>
+      <td><code>Do you offer Klarna and what's the returns policy?</code></td>
+      <td>Handles both in one response — no staff time needed</td>
+    </tr>
+    <tr>
+      <td><strong>Catalogue Request</strong></td>
+      <td><code>I'd like a free catalogue please</code></td>
+      <td>AI collects name + address in chat, confirms dispatch (per spec)</td>
+    </tr>
+    <tr>
+      <td><strong>Adjustable Range</strong></td>
+      <td><code>What's the difference between 2V and 6V adjustable?</code></td>
+      <td>Explains 2V (2E–4E) and 6V (6E–8E) ranges conversationally</td>
+    </tr>
+  </table>
+
+  <!-- Shopify note -->
+  <h2>About Shopify Integration</h2>
+  <p>The demo uses simulated inventory and checkout links to showcase the conversational AI capability — which is the hardest and most differentiating part of the build. The data layer is straightforward to replace with live Shopify connections in the full build.</p>
+  <div class="coverage-grid" style="margin-top:12px;">
+    <div class="coverage-item na"><span class="tick">~</span> Inventory — simulated in demo, Shopify Storefront API in full build</div>
+    <div class="coverage-item na"><span class="tick">~</span> Checkout links — demo URLs, real Shopify Cart API in full build</div>
+    <div class="coverage-item na"><span class="tick">~</span> CRM tags — in-memory in demo, written to Shopify customer profiles in full build</div>
+    <div class="coverage-item na"><span class="tick">~</span> Order tracking — one demo order, live Shopify Admin API in full build</div>
+  </div>
+  <div class="note" style="margin-top:14px;">
+    <strong>What the demo proves:</strong> The conversational AI — understanding foot conditions, guiding width selection, comparing products, handling FAQs, and building the CRM profile — is fully working. Shopify is the data plumbing that slots in on top. The AI layer is the hard part, and it's done.
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>WideStep AI — Conversational Commerce Demo</span>
+    <span>widestepshoes.co.uk · Powered by Anthropic Claude</span>
+    <span>March 2026</span>
+  </div>
+
+</div>
+</body>
+</html>
